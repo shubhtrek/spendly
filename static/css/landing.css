@@ -1,0 +1,185 @@
+/* ------------------------------------------------------------------ */
+/* Hero                                                                */
+/* ------------------------------------------------------------------ */
+
+.hero {
+    --hero-green: #4b9c78;
+    --hero-line: #e0ded9;
+
+    background: #ffffff;
+    padding: 3.75rem 2rem;
+    text-align: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #e5f5ef;
+    border: 1px solid #addfcc;
+    border-radius: 999px;
+    color: #326d58;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    padding: 0.3rem 1.1rem;
+    margin-bottom: 2.4rem;
+}
+
+.hero-badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--hero-green);
+}
+
+.hero-title {
+    font-family: var(--font-body);
+    font-size: clamp(2.1rem, 7vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.09;
+    letter-spacing: -0.02em;
+    color: #111111;
+    margin-bottom: 1.4rem;
+}
+
+.hero-title span { color: var(--hero-green); }
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    line-height: 1.65;
+    color: #666666;
+    max-width: 540px;
+    margin: 0 auto 2.2rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.95rem;
+    margin-bottom: 3.45rem;
+}
+
+.hero-actions .btn-primary {
+    background: #111111;
+    color: #ffffff;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    padding: 0.68rem 1.85rem;
+}
+
+.hero-actions .btn-primary:hover { background: var(--accent); }
+
+/* ------------------------------------------------------------------ */
+/* Preview card (hero visual)                                          */
+/* ------------------------------------------------------------------ */
+
+.preview {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #f7f7f5;
+    border: 1px solid var(--hero-line);
+    border-radius: 18px;
+}
+
+.preview-dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.preview-dots span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.preview-dots span:nth-child(1) { background: #e39997; }
+.preview-dots span:nth-child(2) { background: #f2c981; }
+.preview-dots span:nth-child(3) { background: #addfcc; }
+
+.preview-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-bottom: 13px;
+}
+
+.preview-stat,
+.preview-bars {
+    background: #ffffff;
+    border: 1px solid var(--hero-line);
+    border-radius: 12px;
+}
+
+.preview-stat {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 20px;
+    text-align: left;
+}
+
+.preview-label {
+    font-size: 0.9rem;
+    color: #999999;
+}
+
+.preview-value {
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #111111;
+}
+
+.preview-note { font-size: 0.875rem; color: #aaaaaa; }
+.preview-note.up { color: #d15650; }
+.preview-note.left { color: var(--hero-green); }
+
+.preview-bars {
+    display: grid;
+    gap: 7px;
+    padding: 14px 19px;
+}
+
+.preview-row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: #666666;
+}
+
+.preview-track {
+    height: 10px;
+    background: #f1efe9;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.preview-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.preview-fill.food { width: 72%; background: #e4a345; }
+.preview-fill.travel { width: 48%; background: #4e88d7; }
+.preview-fill.bills { width: 38%; background: #7e77d7; }
+
+/* Target of "See how it works"; keeps clear of the sticky navbar */
+.hero-end { scroll-margin-top: 60px; }
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                          */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 600px) {
+    .hero { padding: 3rem 1rem; }
+    .hero-subtitle { font-size: 1.05rem; }
+    .preview { padding: 14px; }
+    .preview-stats { grid-template-columns: 1fr; }
+}
