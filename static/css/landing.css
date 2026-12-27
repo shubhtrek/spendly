@@ -170,8 +170,52 @@
 .preview-fill.travel { width: 48%; background: #4e88d7; }
 .preview-fill.bills { width: 38%; background: #7e77d7; }
 
-/* Target of "See how it works"; keeps clear of the sticky navbar */
-.hero-end { scroll-margin-top: 60px; }
+/* ------------------------------------------------------------------ */
+/* Video modal                                                         */
+/* ------------------------------------------------------------------ */
+
+.video-modal {
+    width: min(860px, calc(100vw - 2rem), calc((100vh - 7rem) * 16 / 9));
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+}
+
+.video-modal::backdrop { background: rgba(15, 15, 15, 0.7); }
+
+.video-modal-inner { padding: 0 0.75rem 0.75rem; }
+
+.video-close {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.video-close:hover { color: var(--ink); }
+
+.video-slot {
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.video-slot iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
 
 /* ------------------------------------------------------------------ */
 /* Responsive                                                          */

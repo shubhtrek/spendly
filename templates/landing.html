@@ -20,7 +20,7 @@
     </p>
     <div class="hero-actions">
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-        <a href="#how-it-works" class="btn-primary">See how it works</a>
+        <button type="button" id="video-open" class="btn-primary">See how it works</button>
     </div>
 
     <div class="preview">
@@ -58,7 +58,23 @@
         </div>
     </div>
 </section>
-<div id="how-it-works" class="hero-end"></div>
+
+<dialog id="video-modal" class="video-modal" aria-label="How Spendly works">
+    <div class="video-modal-inner">
+        <button type="button" id="video-close" class="video-close" aria-label="Close video">&times;</button>
+        <div id="video-slot" class="video-slot"></div>
+    </div>
+</dialog>
+
+<template id="video-template">
+    {# Placeholder video: replace M7lc1UVf-VE with your own YouTube video ID #}
+    <iframe
+        src="https://www.youtube.com/embed/M7lc1UVf-VE"
+        title="How Spendly works"
+        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+</template>
 
 <section class="features">
     <div class="features-inner">
@@ -88,4 +104,8 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/landing.js') }}"></script>
 {% endblock %}
